@@ -1,0 +1,83 @@
+{
+  "asset_type": "infographic",
+  "trigger_word": "cleartraya_infographic",
+  "aspect_ratio": "3:4",
+  "rules": {
+    "separate_diagram_from_exact_text": true,
+    "programmatic_text_rendering_only": true,
+    "no_invented_medical_claims": true
+  },
+  "default_negative_prompt": "text, words, letters, numbers, labels, paragraphs, gibberish typography, illegible text, fake scientific labels, watermark, signature, crowded layout, photorealistic clutter, dark muddy background, neon colors",
+  "templates": {
+    "scalp_follicle_cross_section": {
+      "description": "Minimal scientific cross-section of hair follicle and scalp layers",
+      "prompt_template": "{trigger_word}, minimal scientific medical illustration, {diagram_subject}, {illustration_style}, {layout}, {visual_hierarchy}, {background}, {arrows_and_callouts}, generous whitespace, clean margins, strictly no text, no letters, no numbers",
+      "defaults": {
+        "diagram_subject": "clean anatomical cross-section of a single healthy hair follicle embedded in scalp layers",
+        "illustration_style": "flat vector-inspired botanical scientific diagram with crisp fine lines and muted sage, terracotta, and charcoal tones",
+        "layout": "centered diagram in middle canvas with wide empty top header zone and clean side margins",
+        "visual_hierarchy": "clear primary follicle structure with subtle secondary dermal papilla detail",
+        "background": "solid warm off-white cream background (#FAF8F4)",
+        "arrows_and_callouts": "two minimal thin pointer lines ending in small circular dots without any text"
+      },
+      "default_text_spec": {
+        "layout_name": "top_hero_callouts",
+        "heading": "Anatomy of a Healthy Hair Follicle",
+        "subheading": "Key structural layers supporting strand growth and scalp nourishment.",
+        "section_label": "SCALP SCIENCE",
+        "callouts": [
+          {"label": "Epidermis & Sebaceous Gland", "anchor": [0.35, 0.38], "text_pos": [0.08, 0.34]},
+          {"label": "Dermal Papilla & Bulb", "anchor": [0.55, 0.68], "text_pos": [0.64, 0.72]}
+        ],
+        "footer": "Educational scalp overview | Supplied brand content"
+      }
+    },
+    "hair_growth_cycle_diagram": {
+      "description": "Three-stage educational illustration of hair growth phases",
+      "prompt_template": "{trigger_word}, minimal educational scientific diagram, {diagram_subject}, {illustration_style}, {layout}, {visual_hierarchy}, {background}, {arrows_and_callouts}, calm uncluttered whitespace, strictly no text, no words, no numbers",
+      "defaults": {
+        "diagram_subject": "three sequential hair follicle illustrations showing active growth, transition, and resting phase progression",
+        "illustration_style": "clean minimalist dermatology vector art in muted forest green, warm sand, and soft slate",
+        "layout": "evenly spaced three-stage visual flow in center band with large empty header and footer areas",
+        "visual_hierarchy": "progressive left-to-right visual sequence with clear silhouette contrast",
+        "background": "clean warm ivory background",
+        "arrows_and_callouts": "subtle curved directional arrows connecting the three stages without any text"
+      },
+      "default_text_spec": {
+        "layout_name": "step_cycle",
+        "heading": "Understanding the Hair Growth Cycle",
+        "subheading": "Follicles naturally transition through growth, transition, and resting phases.",
+        "section_label": "GROWTH CYCLE",
+        "callouts": [
+          {"label": "1. Active Growth", "anchor": [0.22, 0.50], "text_pos": [0.10, 0.78]},
+          {"label": "2. Transition Phase", "anchor": [0.50, 0.50], "text_pos": [0.38, 0.78]},
+          {"label": "3. Resting Phase", "anchor": [0.78, 0.50], "text_pos": [0.68, 0.78]}
+        ],
+        "footer": "Educational haircare guide"
+      }
+    },
+    "botanical_ingredient_spotlight": {
+      "description": "Clean botanical ingredient visual for scalp nutrition education",
+      "prompt_template": "{trigger_word}, minimal scientific botanical illustration, {diagram_subject}, {illustration_style}, {layout}, {visual_hierarchy}, {background}, {arrows_and_callouts}, ample open whitespace, strictly no text, no labels",
+      "defaults": {
+        "diagram_subject": "botanical rosemary sprig and clean oil droplet schematic next to scalp barrier layer",
+        "illustration_style": "refined minimalist editorial science illustration with fine botanical linework and muted olive palette",
+        "layout": "asymmetric balanced diagram positioned in lower-center leaving generous upper header whitespace",
+        "visual_hierarchy": "primary botanical specimen paired with simple geometric callout circles",
+        "background": "soft alabaster white background",
+        "arrows_and_callouts": "minimal thin indicator lines without words"
+      },
+      "default_text_spec": {
+        "layout_name": "clean_sidebar",
+        "heading": "Botanical Scalp Care Essentials",
+        "subheading": "Gentle plant-derived lipids help maintain balanced scalp comfort.",
+        "section_label": "INGREDIENT GUIDE",
+        "callouts": [
+          {"label": "Botanical Extract", "anchor": [0.42, 0.48], "text_pos": [0.08, 0.44]},
+          {"label": "Surface Lipid Support", "anchor": [0.62, 0.64], "text_pos": [0.08, 0.64]}
+        ],
+        "footer": "Educational overview | User-verified content"
+      }
+    }
+  }
+}

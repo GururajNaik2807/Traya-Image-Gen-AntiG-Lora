@@ -1,0 +1,89 @@
+# Independent Training Configuration: Traya Infographic LoRA (traya_infographic)
+# Strictly uses datasets/infographics only. Never mix with banner dataset.
+
+adapter_name: "traya_infographic"
+asset_type: "infographic"
+trigger_word: "cleartraya_infographic"
+dataset_dir: "datasets/infographics"
+output_dir: "artifacts/adapters/traya_infographic"
+checkpoint_dir: "artifacts/checkpoints/traya_infographic"
+validation_output_dir: "artifacts/validation/traya_infographic"
+
+base_model_id: "stabilityai/stable-diffusion-xl-base-1.0"
+model_revision: null
+vae_fix_id: "madebyollin/sdxl-vae-fp16-fix"
+
+lora:
+  rank: 16
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - "to_q"
+    - "to_k"
+    - "to_v"
+    - "to_out.0"
+
+training:
+  train_batch_size: 1
+  gradient_accumulation_steps: 4
+  mixed_precision: "fp16"
+  gradient_checkpointing: true
+  use_8bit_adam: true
+  learning_rate: 1.0e-4
+  text_encoder_lr: 5.0e-5
+  lr_scheduler: "cosine"
+  lr_warmup_steps: 50
+  max_train_steps: 1000
+  benchmark_steps: 100
+  checkpointing_steps: 250
+  validation_steps: 250
+  seed: 42
+  max_grad_norm: 1.0
+  noise_offset: 0.03
+  cache_latents: true
+  dataloader_num_workers: 2
+
+dataset_preprocessing:
+  supported_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  min_width: 480
+  min_height: 640
+  min_aspect_ratio: 0.45
+  max_aspect_ratio: 0.95
+  target_aspect_ratio: 0.75
+  # Portrait-aware SDXL buckets (divisible by 64, never square-cropped)
+  aspect_buckets:
+    - [768, 1024]
+    - [640, 1024]
+    - [832, 1216]
+    - [576, 1024]
+    - [768, 1152]
+  center_crop_within_bucket: true
+  forbidden_other_triggers:
+    - "cleartraya_banner"
+
+validation:
+  prompts:
+    - "cleartraya_infographic, minimal scientific anatomical illustration of human hair follicle and scalp cross section, clean vector diagram style, warm off-white background, muted sage and terracotta accents, generous whitespace, no text"
+    - "cleartraya_infographic, minimal educational diagram of three hair growth cycle stages side by side, clean medical illustration, soft cream background, clear visual hierarchy, no words"
+  negative_prompt: "text, words, letters, numbers, labels, crowded layout, gibberish typography, watermark, photorealistic photo clutter, harsh neon colors"
+  num_inference_steps: 28
+  guidance_scale: 7.0
+  width: 768
+  height: 1024
+
+# Explicit fallback configuration: NEVER activated silently.
+# Requires explicit user flag ALLOW_SD15_FALLBACK = True after diagnosing SDXL failure.
+sd15_fallback:
+  base_model_id: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  aspect_buckets:
+    - [512, 680]
+    - [512, 768]
+    - [576, 768]
+  native_width: 576
+  native_height: 768
+  lora_rank: 16
+  lora_alpha: 16
+  train_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  max_train_steps: 1000

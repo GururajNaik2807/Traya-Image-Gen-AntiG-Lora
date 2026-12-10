@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traya-ai-creative-studio"
+version = "0.1.0"
+description = "Kaggle-based SDXL LoRA training and brand-specific AI image generation system for Traya."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.3.0,<12.0.0",
+    "pyyaml>=6.0.1,<7.0.0",
+    "numpy>=1.26.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+    "nbformat>=5.10.0,<6.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

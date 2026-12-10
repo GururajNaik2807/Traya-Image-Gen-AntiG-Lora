@@ -1,0 +1,103 @@
+# Traya AI Creative Studio - Master Configuration
+project:
+  name: "Traya AI Creative Studio"
+  version: "0.1.0"
+
+model:
+  base_model_id: "stabilityai/stable-diffusion-xl-base-1.0"
+  # Set to a verified Hugging Face commit SHA before production release;
+  # resolved commit hash is also recorded automatically in manifests at runtime.
+  model_revision: null
+  vae_fix_id: "madebyollin/sdxl-vae-fp16-fix"
+  license_name: "CreativeML Open RAIL++-M"
+  commercial_use_note: >
+    SDXL 1.0 is governed by the CreativeML Open RAIL++-M License. Commercial use is
+    permitted subject to the use-based restrictions in Attachment A. Verify compliance
+    with Traya legal/brand guidelines before production deployment.
+  dtype: "float16"
+  local_model_path: null # Optional Kaggle Dataset path for offline loading
+
+adapters:
+  banner:
+    name: "traya_banner"
+    trigger_word: "cleartraya_banner"
+    artifact_dir: "artifacts/adapters/traya_banner"
+    weights_filename: "pytorch_lora_weights.safetensors"
+    default_scale: 0.85
+  infographic:
+    name: "traya_infographic"
+    trigger_word: "cleartraya_infographic"
+    artifact_dir: "artifacts/adapters/traya_infographic"
+    weights_filename: "pytorch_lora_weights.safetensors"
+    default_scale: 0.85
+
+assets:
+  banner:
+    asset_type: "banner"
+    adapter_name: "traya_banner"
+    trigger_word: "cleartraya_banner"
+    aspect_ratio: "16:9"
+    native_width: 1024
+    native_height: 576
+    final_width: 1920
+    final_height: 1080
+    upscale_strategy: "lanczos_unsharp"
+    webp_quality: 82
+    webp_method: 6
+    webp_lossless: false
+    prompt_library_path: "prompts/banner_prompts.json"
+    dataset_dir: "datasets/banners"
+    output_subdir: "banners"
+    preview_filename: "banner-preview.jpg"
+    allow_programmatic_text_overlay: false
+
+  infographic:
+    asset_type: "infographic"
+    adapter_name: "traya_infographic"
+    trigger_word: "cleartraya_infographic"
+    aspect_ratio: "3:4"
+    native_width: 768
+    native_height: 1024
+    final_width: 1080
+    final_height: 1440
+    upscale_strategy: "lanczos_unsharp"
+    webp_quality: 90
+    webp_method: 6
+    webp_lossless: false
+    prompt_library_path: "prompts/infographic_prompts.json"
+    dataset_dir: "datasets/infographics"
+    output_subdir: "infographics"
+    preview_filename: "infographic-preview.jpg"
+    allow_programmatic_text_overlay: true
+
+quality_presets:
+  draft:
+    num_inference_steps: 20
+    guidance_scale: 6.5
+    high_quality_upscale: false
+  balanced:
+    num_inference_steps: 28
+    guidance_scale: 7.0
+    high_quality_upscale: false
+  high:
+    num_inference_steps: 36
+    guidance_scale: 7.5
+    high_quality_upscale: true
+
+paths:
+  outputs_dir: "outputs"
+  previews_dir: "outputs/previews"
+  manifests_dir: "outputs/manifests"
+  reports_dir: "outputs/reports"
+  artifacts_dir: "artifacts"
+  checkpoints_dir: "artifacts/checkpoints"
+  logos_dir: "assets/logos"
+  references_dir: "assets/references"
+
+memory:
+  batch_size: 1
+  enable_vae_slicing: true
+  enable_attention_slicing: true
+  enable_xformers_if_available: true
+  enable_cpu_offload_only_on_pressure: true
+  preview_max_dimension: 480

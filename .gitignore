@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/
+outputs/banners/*.webp
+outputs/infographics/*.webp
+outputs/previews/*.jpg
+outputs/manifests/*.json
+outputs/reports/*.json
+datasets/**/dataset_manifest.json
+datasets/**/dataset_report.json
+*.zip

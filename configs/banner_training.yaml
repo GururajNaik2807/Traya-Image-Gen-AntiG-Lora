@@ -1,0 +1,89 @@
+# Independent Training Configuration: Traya Banner LoRA (traya_banner)
+# Strictly uses datasets/banners only. Never mix with infographic dataset.
+
+adapter_name: "traya_banner"
+asset_type: "banner"
+trigger_word: "cleartraya_banner"
+dataset_dir: "datasets/banners"
+output_dir: "artifacts/adapters/traya_banner"
+checkpoint_dir: "artifacts/checkpoints/traya_banner"
+validation_output_dir: "artifacts/validation/traya_banner"
+
+base_model_id: "stabilityai/stable-diffusion-xl-base-1.0"
+model_revision: null
+vae_fix_id: "madebyollin/sdxl-vae-fp16-fix"
+
+lora:
+  rank: 16
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - "to_q"
+    - "to_k"
+    - "to_v"
+    - "to_out.0"
+
+training:
+  train_batch_size: 1
+  gradient_accumulation_steps: 4
+  mixed_precision: "fp16"
+  gradient_checkpointing: true
+  use_8bit_adam: true
+  learning_rate: 1.0e-4
+  text_encoder_lr: 5.0e-5
+  lr_scheduler: "cosine"
+  lr_warmup_steps: 50
+  max_train_steps: 1000
+  benchmark_steps: 100
+  checkpointing_steps: 250
+  validation_steps: 250
+  seed: 42
+  max_grad_norm: 1.0
+  noise_offset: 0.05
+  cache_latents: true
+  dataloader_num_workers: 2
+
+dataset_preprocessing:
+  supported_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  min_width: 640
+  min_height: 360
+  min_aspect_ratio: 1.15
+  max_aspect_ratio: 2.60
+  target_aspect_ratio: 1.7778
+  # Landscape-aware SDXL buckets (divisible by 64, never square-cropped)
+  aspect_buckets:
+    - [1024, 576]
+    - [1152, 640]
+    - [1024, 640]
+    - [1216, 832]
+    - [1024, 768]
+  center_crop_within_bucket: true
+  forbidden_other_triggers:
+    - "cleartraya_infographic"
+
+validation:
+  prompts:
+    - "cleartraya_banner, minimal editorial skincare serum amber glass dropper bottle on warm travertine stone, soft morning window light, natural shadows, clean negative space"
+    - "cleartraya_banner, botanical haircare oil bottle with rosemary sprig on muted sage stone surface, realistic commercial studio photography, clean composition"
+  negative_prompt: "text, typography, watermark, logo, signature, random letters, label text, distorted bottle, deformed hands, cluttered background"
+  num_inference_steps: 28
+  guidance_scale: 7.0
+  width: 1024
+  height: 576
+
+# Explicit fallback configuration: NEVER activated silently.
+# Requires explicit user flag ALLOW_SD15_FALLBACK = True after diagnosing SDXL failure.
+sd15_fallback:
+  base_model_id: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  aspect_buckets:
+    - [768, 432]
+    - [704, 384]
+    - [640, 384]
+  native_width: 768
+  native_height: 432
+  lora_rank: 16
+  lora_alpha: 16
+  train_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  max_train_steps: 1000

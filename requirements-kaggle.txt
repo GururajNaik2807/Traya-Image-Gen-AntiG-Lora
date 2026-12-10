@@ -1,0 +1,14 @@
+# Pinned Kaggle GPU dependencies compatible with Python 3.10/3.11/3.12 and Kaggle T4 GPUs
+# Tested API surface for Hugging Face Diffusers SDXL LoRA training and inference.
+# Note: Torch/CUDA is pre-installed on Kaggle; do not reinstall torch unless mismatched.
+diffusers==0.31.0
+transformers==4.46.3
+accelerate==1.1.1
+peft==0.13.2
+safetensors==0.4.5
+huggingface-hub==0.26.5
+bitsandbytes==0.44.1
+pillow==10.4.0
+pyyaml==6.0.2
+psutil==6.1.0
+nbformat==5.10.4

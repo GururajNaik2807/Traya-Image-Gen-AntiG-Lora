@@ -1,0 +1,52 @@
+{
+  "asset_type": "banner",
+  "trigger_word": "cleartraya_banner",
+  "aspect_ratio": "16:9",
+  "rules": {
+    "no_generated_text": true,
+    "no_logos_or_watermarks": true,
+    "preserve_negative_space": true
+  },
+  "default_negative_prompt": "text, words, letters, typography, watermark, brand logo, signature, random label text, invented label, distorted bottle, warped packaging, deformed hands, extra fingers, cluttered background, harsh flash, oversaturated neon, low resolution, blurry",
+  "templates": {
+    "editorial_serum_stone": {
+      "description": "Amber serum bottle on natural travertine stone with warm sunlight",
+      "prompt_template": "{trigger_word}, premium editorial skincare and haircare product photography, {subject}, placed on {background}, {material_texture}, {lighting}, {composition}, {camera_perspective}, {negative_space}, ultra clean commercial aesthetic, no text, no labels",
+      "defaults": {
+        "subject": "minimalist amber glass hair serum dropper bottle without printed labels",
+        "background": "warm beige travertine stone pedestal with subtle botanical rosemary shadow",
+        "material_texture": "matte frosted glass, brushed brass collar, natural porous stone",
+        "lighting": "soft golden morning window light with realistic natural shadows",
+        "composition": "rule of thirds product placement on right side",
+        "camera_perspective": "eye-level 85mm commercial macro lens, shallow depth of field",
+        "negative_space": "generous clean negative space on the left half for campaign layout"
+      }
+    },
+    "botanical_scalp_ritual": {
+      "description": "Botanical haircare scene with fresh natural ingredients and realistic textures",
+      "prompt_template": "{trigger_word}, luxury commercial haircare campaign photography, {subject}, arranged on {background}, {material_texture}, {lighting}, {composition}, {camera_perspective}, {negative_space}, realistic photography, strictly text-free",
+      "defaults": {
+        "subject": "sleek dark olive cosmetic bottle beside fresh bhringraj leaves and glass oil bowl",
+        "background": "muted warm linen and brushed limestone surface",
+        "material_texture": "smooth satin ceramic, translucent golden oil droplets, organic leaves",
+        "lighting": "diffused softbox daylight with gentle rim highlight and soft contact shadow",
+        "composition": "balanced minimalist off-center arrangement",
+        "camera_perspective": "three-quarter 50mm editorial product angle",
+        "negative_space": "calm uncluttered negative space across upper left"
+      }
+    },
+    "healthy_hair_portrait_editorial": {
+      "description": "Natural editorial hair and scalp wellness campaign portrait",
+      "prompt_template": "{trigger_word}, premium editorial haircare campaign portrait, {subject}, set against {background}, {material_texture}, {lighting}, {composition}, {camera_perspective}, {negative_space}, natural skin texture, realistic anatomy, no text",
+      "defaults": {
+        "subject": "close editorial portrait showing glossy healthy dark hair and calm natural expression",
+        "background": "soft warm neutral studio backdrop in muted sand tone",
+        "material_texture": "natural silk-like hair strands, authentic skin texture",
+        "lighting": "soft directional natural studio key light with gentle hair sheen",
+        "composition": "subject framed on right third",
+        "camera_perspective": "85mm portrait lens, natural perspective",
+        "negative_space": "clean minimalist negative space on left half"
+      }
+    }
+  }
+}
